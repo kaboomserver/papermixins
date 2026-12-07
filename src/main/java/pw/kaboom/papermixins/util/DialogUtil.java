@@ -18,7 +18,7 @@ public final class DialogUtil {
             .append(Component.object(new AtlasSprite(AtlasIds.GUI, Identifier.withDefaultNamespace("icon/unseen_notification"))))
             .append(Component.literal(" This dialog as not created by the server or Mojang. " +
                 "Do not enter credentials or personal information.").withStyle(ChatFormatting.DARK_RED)),
-        PlainMessage.DEFAULT_WIDTH
+        300
     );
 
     private DialogUtil() {
