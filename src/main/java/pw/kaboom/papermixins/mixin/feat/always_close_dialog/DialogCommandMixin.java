@@ -11,7 +11,7 @@ import pw.kaboom.papermixins.util.DialogUtil;
 @Mixin(DialogCommand.class)
 public abstract class DialogCommandMixin {
     @ModifyVariable(method = "showDialog", at = @At("HEAD"), name = "dialog", argsOnly = true)
-    private static Holder<Dialog> modifyShowDialog(final Holder<Dialog> dialog) {
+    private static Holder<Dialog> showDialog(final Holder<Dialog> dialog) {
         return Holder.direct(DialogUtil.modifyDialog(dialog.value()));
     }
 }
