@@ -16,15 +16,11 @@ public abstract class BukkitBrigForwardingMapMixin {
     @Inject(method = "put(Ljava/lang/String;Lorg/bukkit/command/Command;)Lorg/bukkit/command/Command;",
         at = @At("TAIL"))
     private static void put(final String key, final Command value, final CallbackInfoReturnable<Command> cir) {
-        if (!key.startsWith("minecraft:")) {
-            return;
-        }
+        if (!key.startsWith("minecraft:")) return;
 
+        final RootCommandNode<CommandSourceStack> root = MixinConstants.getVanillaDispatcherPaper().getRoot();
         final String cmd = key.substring("minecraft:".length());
-        final RootCommandNode<CommandSourceStack> root = MixinConstants.VANILLA_DISPATCHER_PAPER.getRoot();
-        if (root.getChild(cmd) == null) {
-            return;
-        }
+        if (root.getChild(cmd) == null) return;
 
         root.removeCommand(cmd);
         root.addChild(BukkitCommandNode.of(cmd, value));
@@ -34,11 +30,10 @@ public abstract class BukkitBrigForwardingMapMixin {
         at = @At(value = "INVOKE", target = "Lcom/mojang/brigadier/tree/RootCommandNode;removeCommand(Ljava/lang/String;)V"))
     private static void remove$removeCommand(final Object key, final CallbackInfoReturnable<Command> cir) {
         final String string = (String) key; // instanceof check already performed for us
-        final RootCommandNode<CommandSourceStack> root = MixinConstants.VANILLA_DISPATCHER_PAPER.getRoot();
-        if (root.getChild(string) == null) {
-            return;
-        }
+        if (!string.startsWith("minecraft:")) return;
 
-        root.removeCommand(string);
+        final RootCommandNode<CommandSourceStack> root = MixinConstants.getVanillaDispatcherPaper().getRoot();
+        final String cmd = string.substring("minecraft:".length());
+        root.removeCommand(cmd);
     }
 }

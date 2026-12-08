@@ -33,7 +33,8 @@ public abstract class SimpleCommandMapMixin implements CommandMap {
         final LiteralCommandNode<?> shadowedTarget = (LiteralCommandNode<?>) wrapper.vanillaCommand;
         if (!(shadowedTarget instanceof final ShadowBrigNode shadowed)) return original.call(instance, k, v);
 
-        final LiteralCommandNode<?> targetLiteral = (LiteralCommandNode<?>) shadowed.getHandle();
+        LiteralCommandNode<?> targetLiteral = (LiteralCommandNode<?>) shadowed.getHandle();
+        while (targetLiteral.getRedirect() != null) targetLiteral = (LiteralCommandNode<?>) targetLiteral.getRedirect();
 
         final String redirectName = (String) k;
         final CommandNode<?> redirect = PaperBrigadier.copyLiteral(redirectName, targetLiteral);
