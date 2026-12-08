@@ -3,6 +3,7 @@ package pw.kaboom.papermixins.mixin.feat.encryption;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.network.ServerLoginPacketListenerImpl;
+import net.minecraft.util.crypto.SessionKeys;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
@@ -16,5 +17,8 @@ public interface ServerLoginPacketListenerImplAccessor {
     String getRequestedUsername();
 
     @Invoker
-    void invokeStartClientVerification(final GameProfile authenticatedProfile);
+    GameProfile invokeCreateOfflineProfile(final String s);
+
+    @Invoker
+    void invokeApplyConnectionEncryption(final GameProfile authenticatedGameProfile, final SessionKeys secretKey);
 }
