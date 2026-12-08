@@ -15,6 +15,8 @@ import pw.kaboom.papermixins.util.DialogUtil;
 public abstract class ShowDialogClickEventMixin {
     @ModifyVariable(method = "<init>", at = @At("HEAD"), argsOnly = true, name = "dialog")
     private static Holder<Dialog> init(final Holder<Dialog> dialog) {
+        if (dialog.kind() == Holder.Kind.REFERENCE) return dialog;
+
         return Holder.direct(DialogUtil.modifyDialog(dialog.value()));
     }
 }
