@@ -13,15 +13,9 @@ public final class MixinConstants {
     // Static abuse so we can reference stuff in multiple mixins
     // (Mixin classes cannot be referenced directly)
 
-    public static final CommandDispatcher<CommandSourceStack> VANILLA_DISPATCHER = new CommandDispatcher<>();
+    private static CommandDispatcher<io.papermc.paper.command.brigadier.CommandSourceStack> VANILLA_DISPATCHER_PAPER;
 
-    public static final CommandDispatcher<io.papermc.paper.command.brigadier.CommandSourceStack> VANILLA_DISPATCHER_PAPER =
-        new CommandDispatcher<>(new ApiMirrorRootNode() {
-            @Override
-            public CommandDispatcher<CommandSourceStack> getDispatcher() {
-                return MixinConstants.VANILLA_DISPATCHER;
-            }
-        });
+    public static final CommandDispatcher<CommandSourceStack> VANILLA_DISPATCHER = new CommandDispatcher<>();
 
     public static final Set<Class<? extends Packet<?>>> FAIL_IGNORED_PACKETS = Set.of(
         ClientboundSetTitleTextPacket.class, ClientboundSetSubtitleTextPacket.class,
@@ -33,6 +27,21 @@ public final class MixinConstants {
         ClientboundSetEquipmentPacket.class, ClientboundSetCursorItemPacket.class,
         ClientboundUpdateAttributesPacket.class, ClientboundShowDialogPacket.class
     );
+
+    public static CommandDispatcher<io.papermc.paper.command.brigadier.CommandSourceStack> getVanillaDispatcherPaper() {
+        return VANILLA_DISPATCHER_PAPER;
+    }
+
+    public static void setVanillaDispatcherPaper(final CommandDispatcher<CommandSourceStack> upstreamDispatcher) {
+        if (VANILLA_DISPATCHER_PAPER != null) throw new IllegalStateException("attempted to initialize vanilla dispatcher twice");
+
+        VANILLA_DISPATCHER_PAPER = new CommandDispatcher<>(new ApiMirrorRootNode() {
+            @Override
+            public CommandDispatcher<CommandSourceStack> getDispatcher() {
+                return upstreamDispatcher;
+            }
+        });
+    }
 
     private MixinConstants() {
     }

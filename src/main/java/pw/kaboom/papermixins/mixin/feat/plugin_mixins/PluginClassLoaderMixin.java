@@ -32,7 +32,10 @@ public abstract class PluginClassLoaderMixin extends URLClassLoader {
     @Unique
     private IPluginMixinBootstrapper papermixins$pluginMixinBootstrapper;
 
-    @Inject(method = "<init>",
+    @Inject(method = "<init>" +
+        "(Ljava/lang/ClassLoader;Lorg/bukkit/plugin/PluginDescriptionFile;Ljava/io/File;Ljava/io/File;" +
+        "Ljava/lang/ClassLoader;Ljava/util/jar/JarFile;" +
+        "Lio/papermc/paper/plugin/provider/entrypoint/DependencyContext;Ljava/util/List;)V",
         at = @At(value = "INVOKE", target = "Ljava/lang/Class;forName(Ljava/lang/String;ZLjava/lang/ClassLoader;)Ljava/lang/Class;"))
     private void init$afterSuperInit(final ClassLoader parent,
                                      final PluginDescriptionFile description,
@@ -41,6 +44,7 @@ public abstract class PluginClassLoaderMixin extends URLClassLoader {
                                      final ClassLoader libraryLoader,
                                      final JarFile jarFile,
                                      final DependencyContext dependencyContext,
+                                     final List<?> pluginClasspath,
                                      final CallbackInfo ci) {
         if (!(parent instanceof final PluginMixinSeparationClassLoader ourClassLoader)) return;
 

@@ -23,7 +23,7 @@ public abstract class SpigotPluginProviderMixin {
         at = @At(value = "INVOKE", target = "Lorg/bukkit/plugin/java/PluginClassLoader;<init>" +
             "(Ljava/lang/ClassLoader;Lorg/bukkit/plugin/PluginDescriptionFile;Ljava/io/File;Ljava/io/File;" +
             "Ljava/lang/ClassLoader;Ljava/util/jar/JarFile;" +
-            "Lio/papermc/paper/plugin/provider/entrypoint/DependencyContext;)V"),
+            "Lio/papermc/paper/plugin/provider/entrypoint/DependencyContext;Ljava/util/List;)V"),
         index = 0)
     private ClassLoader createInstance$newPluginClassLoader(final ClassLoader parent) {
         final String pluginName = this.description.getName();
