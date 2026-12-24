@@ -4,6 +4,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import io.papermc.paper.command.brigadier.ApiMirrorRootNode;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.common.ClientboundShowDialogPacket;
 import net.minecraft.network.protocol.game.*;
 
 import java.util.Set;
@@ -30,7 +31,7 @@ public final class MixinConstants {
         ClientboundLevelChunkWithLightPacket.class, ClientboundBlockEntityDataPacket.class,
         ClientboundSetPlayerInventoryPacket.class, ClientboundSetObjectivePacket.class,
         ClientboundSetEquipmentPacket.class, ClientboundSetCursorItemPacket.class,
-        ClientboundUpdateAttributesPacket.class
+        ClientboundUpdateAttributesPacket.class, ClientboundShowDialogPacket.class
     );
 
     private MixinConstants() {
