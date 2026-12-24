@@ -1,4 +1,4 @@
-package pw.kaboom.papermixins.pluginmixin.mixins.feat.no_world;
+package pw.kaboom.papermixins.pluginmixin.mixins.feat.essentials_no_world_tppos;
 
 import com.earth2me.essentials.commands.Commandtppos;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
