@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 @Mixin(WrappedArgumentCommandNode.class)
 public abstract class WrappedArgumentCommandNodeMixin {
 	@ModifyArg(method = "parse", at = @At(value = "INVOKE", target = "parse"), index = 1)
-	private Object parse(Object source) {
-		if(source instanceof ParseContext.Simple simple) {
+	private Object parse(final Object source) {
+		if (source instanceof final ParseContext.Simple simple) {
 			return simple.legacyCommandSourceStack();
 		}
 		return source;
