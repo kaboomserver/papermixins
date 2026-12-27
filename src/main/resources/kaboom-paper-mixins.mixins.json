@@ -54,6 +54,7 @@
     "fix.exploit.world_spawn_too_high.PlayerSpawnFinderMixin",
     "fix.test_log_spam.TestBlockEntityMixin",
     "fix.unattributed_game_rule_change.ServerGamePacketListenerImplMixin",
+    "fix.command_source_stack_regression.WrappedArgumentCommandNodeMixin",
     "perf.asynchronous_teleporter.TeleportCommandMixin",
     "perf.command_block_optimization.CommandBlockEntityBaseCommandBlockImplMixin",
     "perf.command_block_optimization.CommandBlockMixin",
