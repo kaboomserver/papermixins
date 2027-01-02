@@ -1,7 +1,6 @@
 package pw.kaboom.papermixins.util;
 
 import org.bukkit.Bukkit;
-import org.spongepowered.asm.mixin.Unique;
 
 import java.net.InetAddress;
 import java.util.Map;
